@@ -11,3 +11,13 @@ reports
 predictions
 tests
 *.md
+.dvc
+.dvcignore
+.venv
+.venv-*
+venv
+env
+ENV
+source
+**/__pycache__
+.coverage

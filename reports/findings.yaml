@@ -30,24 +30,26 @@ data_issues:
     column: null
     true_levels: null
 tracking:
-  experiment_name: mp301-G151-v1
-  best_run_id: cd10f7758bf94aa79675d648cf50550b
+  experiment_name: mp301-G151-v2
+  best_run_id: cdff210686984b1b8da12d5ea436e6ff
   registered_model_name: mp301_waste_model
-  champion_version: 1
+  champion_version: 2
 monitoring:
   psi:
-    students_registered: null
-    attendance_pct: null
-    menu_rating: null
-    temp_c: null
-    cooked_kg: null
-    plate_size_cm: null
-  most_drifted_feature: null
+    students_registered: 0.0333715774085669
+    attendance_pct: 0.0605080541029378
+    menu_rating: 0.011989307975030247
+    temp_c: 0.03138695427282002
+    cooked_kg: 6.043949411813486
+    plate_size_cm: 0.03437078176613736
+    waste_weighed_at_bin: 3.6543983646764273
+    waste_kg: 3.7979691990265017
+  most_drifted_feature: cooked_kg
   mae_by_group:
-    Boys Hostel 1: null
-    Boys Hostel 2: null
-    Girls Hostel: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Boys Hostel 1: 5.189611063584064
+    Boys Hostel 2: 26.44354649369594
+    Girls Hostel: 5.588257403640535
+  worst_served_group: Boys Hostel 2
+  mae_v1_on_check: 7.886594170773711
+  mae_v2_on_check: 5.152949078450844
+  decision: promote_v2

@@ -13,16 +13,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-class FallbackPredictor:
-    """Tiny stand-in used by tests before model.joblib exists."""
-
-    def __init__(self, value: float = 18.0):
-        self.value = float(value)
-
-    def predict(self, X: pd.DataFrame) -> np.ndarray:
-        return np.full(len(X), self.value, dtype=float)
-
-
 def build_pipeline(candidate: dict[str, Any], params: dict) -> Pipeline:
     """One preprocessor + one regressor, described entirely by params.yaml."""
     cfg = params["data"]

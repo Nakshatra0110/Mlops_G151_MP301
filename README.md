@@ -124,3 +124,26 @@ To inspect the service locally:
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+
+## Stage 4 monitoring and retraining
+
+From the repository root, run `python -m src.mp301.stage4 --evaluate-only`
+to show the measurements without writing findings, model artifacts, or MLflow
+records. Run `python -m src.mp301.stage4` once to register v2 and publish the
+findings and holdout predictions. Both commands check the original train and
+later CSVs against their DVC pointers before fitting.
+
+PSI uses ten equal-width bins derived from finite cleaned training values.
+The first and last bins include values outside the training range. Each sample
+excludes its own missing and non-finite values, including the sentinel values
+set to missing by Stage 2 cleaning. A 1e-6 floor and renormalization keep
+zero-frequency bins finite. The CLI reports exclusion counts. The target and
+post-event bin measurement are monitored because both labeled inputs include
+them. Only the original eight inputs enter the prediction pipeline.
+
+The chronological split preserves file order within a date. v2 refits the
+same pipeline as frozen v1 on cleaned training data and the first 210 later
+records. Both versions are scored on the final 90 later records. The promotion
+decision uses unrounded MAE and the threshold `MAE_v2 <= 0.88 * MAE_v1`.
+If v2 is promoted, the original joblib is saved as `models/model_v1.joblib`.
+
