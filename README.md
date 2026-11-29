@@ -147,3 +147,14 @@ records. Both versions are scored on the final 90 later records. The promotion
 decision uses unrounded MAE and the threshold `MAE_v2 <= 0.88 * MAE_v1`.
 If v2 is promoted, the original joblib is saved as `models/model_v1.joblib`.
 
+## Final Status — Stages 3 and 4
+
+- Stage 4 evaluation: v1 MAE = 7.8866 kg; v2 MAE = 5.1529 kg on the same chronological holdout, a 34.66% improvement. v2 met the 12% promotion threshold.
+- Findings: `reports/findings.yaml`
+- Holdout predictions: `predictions/holdout_predictions.csv`
+- Full local test suite: `python -m pytest -q --import-mode=importlib` — 72 passed, 4 warnings.
+- Pull request #1 was merged into `main` with all four CI checks passing.
+
+Stage 4 evaluation requires the original `train.csv` and `later.csv` files matching their DVC pointers. Loading the MLflow champion artifact on a fresh machine has not been independently verified.
+
+
