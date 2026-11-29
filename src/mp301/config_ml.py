@@ -75,7 +75,6 @@ def load_params(path: str | Path | None = None) -> dict:
             "alias": "champion",
             "test_size": 0.2,
             "random_state": random_state,
-            "fallback_waste_kg": 18.0,
             "candidates": [
                 {"name": "ridge", "kind": "ridge", "alpha": 1.0},
                 {
